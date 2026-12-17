@@ -2,6 +2,7 @@ package com.chess;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
@@ -18,7 +19,10 @@ public class App extends Application {
         var javafxVersion = SystemInfo.javafxVersion();
 
         var label = new Label("Hello, Chesser" + javafxVersion + ", running on Java with JavaFX " + javaVersion + ".");
-        var scene = new Scene(new StackPane(label), 640, 480);
+        var button = new Button("hello world");
+        var root = new StackPane(label, button);
+        var scene = new Scene(root, 720, 480);
+        button.setText("Say 'Hello World'");
         stage.setScene(scene);
         stage.show();
     }
